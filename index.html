@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        
+        .card-header {
+            display: flex;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            text-align: center;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .tab:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tab.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: white;
+        }
+        
+        .card-body {
+            padding: 40px 30px;
+        }
+        
+        .form-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .form {
+            display: none;
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .form-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .form-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 15px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6a11cb;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember-me input {
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to right, #5a0cb9, #1c68f0);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            color: #999;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 45%;
+            height: 1px;
+            background-color: #e0e0e0;
+        }
+        
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 45%;
+            height: 1px;
+            background-color: #e0e0e0;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .facebook {
+            background-color: #3b5998;
+        }
+        
+        .google {
+            background-color: #dd4b39;
+        }
+        
+        .twitter {
+            background-color: #1da1f2;
+        }
+        
+        .form-footer {
+            text-align: center;
+            font-size: 15px;
+            color: #666;
+        }
+        
+        .form-footer a {
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            color: #2ecc71;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .input-group.error input {
+            border-color: #e74c3c;
+        }
+        
+        .input-group.success input {
+            border-color: #2ecc71;
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 15px;
+            }
+            
+            .card-body {
+                padding: 30px 20px;
+            }
+            
+            .tab {
+                padding: 15px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="tab active" id="login-tab">Login</div>
+                <div class="tab" id="signup-tab">Sign Up</div>
+            </div>
+            
+            <div class="card-body">
+                <div class="form-container">
+                    <!-- Login Form -->
+                    <form class="form active" id="login-form">
+                        <h2 class="form-title">Welcome Back</h2>
+                        <p class="form-subtitle">Login to your account to continue</p>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="Email Address" required>
+                            <div class="error-message" id="login-email-error">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                            <div class="error-message" id="login-password-error">Password must be at least 6 characters</div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember-me">
+                                <label for="remember-me">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Login</button>
+                        
+                        <div class="divider">or login with</div>
+                        
+                        <div class="social-login">
+                            <div class="social-btn facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </div>
+                            <div class="social-btn google">
+                                <i class="fab fa-google"></i>
+                            </div>
+                            <div class="social-btn twitter">
+                                <i class="fab fa-twitter"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-footer">
+                            Don't have an account? <a href="#" id="to-signup">Sign Up</a>
+                        </div>
+                        
+                        <div class="success-message" id="login-success">Login successful! Redirecting...</div>
+                    </form>
+                    
+                    <!-- Signup Form -->
+                    <form class="form" id="signup-form">
+                        <h2 class="form-title">Create Account</h2>
+                        <p class="form-subtitle">Sign up to get started with our service</p>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                            <div class="error-message" id="signup-name-error">Please enter your full name</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="Email Address" required>
+                            <div class="error-message" id="signup-email-error">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="Password" required>
+                            <div class="error-message" id="signup-password-error">Password must be at least 8 characters</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+                            <div class="error-message" id="signup-confirm-password-error">Passwords do not match</div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Sign Up</button>
+                        
+                        <div class="divider">or sign up with</div>
+                        
+                        <div class="social-login">
+                            <div class="social-btn facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </div>
+                            <div class="social-btn google">
+                                <i class="fab fa-google"></i>
+                            </div>
+                            <div class="social-btn twitter">
+                                <i class="fab fa-twitter"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-footer">
+                            Already have an account? <a href="#" id="to-login">Login</a>
+                        </div>
+                        
+                        <div class="success-message" id="signup-success">Account created successfully!</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginTab = document.getElementById('login-tab');
+        const signupTab = document.getElementById('signup-tab');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const toSignupLink = document.getElementById('to-signup');
+        const toLoginLink = document.getElementById('to-login');
+        
+        // Switch to Signup Form
+        function showSignupForm() {
+            loginTab.classList.remove('active');
+            signupTab.classList.add('active');
+            loginForm.classList.remove('active');
+            signupForm.classList.add('active');
+            clearFormErrors('signup');
+        }
+        
+        // Switch to Login Form
+        function showLoginForm() {
+            signupTab.classList.remove('active');
+            loginTab.classList.add('active');
+            signupForm.classList.remove('active');
+            loginForm.classList.add('active');
+            clearFormErrors('login');
+        }
+        
+        // Event Listeners for tabs
+        loginTab.addEventListener('click', showLoginForm);
+        signupTab.addEventListener('click', showSignupForm);
+        toSignupLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            showSignupForm();
+        });
+        toLoginLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginForm();
+        });
+        
+        // Form validation functions
+        function validateEmail(email) {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
+        
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+        
+        function validateSignupPassword(password) {
+            return password.length >= 8;
+        }
+        
+        // Clear form errors
+        function clearFormErrors(formType) {
+            const errorElements = document.querySelectorAll(`#${formType}-form .error-message`);
+            const inputGroups = document.querySelectorAll(`#${formType}-form .input-group`);
+            
+            errorElements.forEach(element => {
+                element.style.display = 'none';
+            });
+            
+            inputGroups.forEach(group => {
+                group.classList.remove('error', 'success');
+            });
+            
+            // Also hide success messages
+            const successMessages = document.querySelectorAll(`#${formType}-form .success-message`);
+            successMessages.forEach(message => {
+                message.style.display = 'none';
+            });
+        }
+        
+        // Show error for a specific input
+        function showError(inputId, errorId) {
+            const inputElement = document.getElementById(inputId);
+            const errorElement = document.getElementById(errorId);
+            const inputGroup = inputElement.parentElement;
+            
+            inputGroup.classList.remove('success');
+            inputGroup.classList.add('error');
+            errorElement.style.display = 'block';
+        }
+        
+        // Show success for a specific input
+        function showSuccess(inputId) {
+            const inputElement = document.getElementById(inputId);
+            const inputGroup = inputElement.parentElement;
+            
+            inputGroup.classList.remove('error');
+            inputGroup.classList.add('success');
+        }
+        
+        // Login Form Submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            let isValid = true;
+            
+            // Clear previous errors
+            clearFormErrors('login');
+            
+            // Validate email
+            if (!validateEmail(email)) {
+                showError('login-email', 'login-email-error');
+                isValid = false;
+            } else {
+                showSuccess('login-email');
+            }
+            
+            // Validate password
+            if (!validatePassword(password)) {
+                showError('login-password', 'login-password-error');
+                isValid = false;
+            } else {
+                showSuccess('login-password');
+            }
+            
+            // If form is valid, show success message
+            if (isValid) {
+                const successMessage = document.getElementById('login-success');
+                successMessage.style.display = 'block';
+                
+                // In a real application, you would submit the form to a server here
+                console.log('Login attempt with:', { email, password });
+                
+                // Reset form after 2 seconds (simulating successful login)
+                setTimeout(() => {
+                    loginForm.reset();
+                    clearFormErrors('login');
+                    successMessage.style.display = 'none';
+                    
+                    // Show welcome message
+                    alert('Welcome back! Login successful (demo purposes only).');
+                }, 2000);
+            }
+        });
+        
+        // Signup Form Submission
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value.trim();
+            const confirmPassword = document.getElementById('signup-confirm-password').value.trim();
+            let isValid = true;
+            
+            // Clear previous errors
+            clearFormErrors('signup');
+            
+            // Validate name
+            if (name.length < 2) {
+                showError('signup-name', 'signup-name-error');
+                isValid = false;
+            } else {
+                showSuccess('signup-name');
+            }
+            
+            // Validate email
+            if (!validateEmail(email)) {
+                showError('signup-email', 'signup-email-error');
+                isValid = false;
+            } else {
+                showSuccess('signup-email');
+            }
+            
+            // Validate password
+            if (!validateSignupPassword(password)) {
+                showError('signup-password', 'signup-password-error');
+                isValid = false;
+            } else {
+                showSuccess('signup-password');
+            }
+            
+            // Validate password confirmation
+            if (password !== confirmPassword) {
+                showError('signup-confirm-password', 'signup-confirm-password-error');
+                isValid = false;
+            } else if (confirmPassword.length > 0) {
+                showSuccess('signup-confirm-password');
+            }
+            
+            // If form is valid, show success message
+            if (isValid) {
+                const successMessage = document.getElementById('signup-success');
+                successMessage.style.display = 'block';
+                
+                // In a real application, you would submit the form to a server here
+                console.log('Signup attempt with:', { name, email, password });
+                
+                // Reset form after 2 seconds (simulating successful signup)
+                setTimeout(() => {
+                    signupForm.reset();
+                    clearFormErrors('signup');
+                    successMessage.style.display = 'none';
+                    
+                    // Switch to login form
+                    showLoginForm();
+                    
+                    // Show success message
+                    alert('Account created successfully! Please login with your credentials (demo purposes only).');
+                }, 2000);
+            }
+        });
+        
+        // Social login buttons functionality
+        document.querySelectorAll('.social-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const platform = this.classList.contains('facebook') ? 'Facebook' : 
+                                this.classList.contains('google') ? 'Google' : 'Twitter';
+                
+                alert(`This would normally redirect to ${platform} login. This is a demo.`);
+            });
+        });
+        
+        // Forgot password link
+        document.querySelector('.forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = prompt('Please enter your email to reset password:');
+            if (email) {
+                alert(`Password reset link would be sent to ${email} in a real application.`);
+            }
+        });
+    </script>
+</body>
+</html>
